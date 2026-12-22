@@ -1,0 +1,14 @@
+---
+description: The Joinery Method — Human-AI Symbiosis protocol (Molded Parts vs. Code Joinery + Read-Only Break/Fix Lab)
+globs:
+alwaysApply: true
+---
+
+Follow `JOINERY.md` (or `AGENTS.md`) at the repository root for all work in this project.
+
+Key Rules:
+1. Run Session Bootstrap first: confirm Spike vs. Committed Code, Autonomy Mode (`L1: Guided`, `L2: Modular` default, `L3: Sovereign`), and Numbered Bags (>30 min or >2 seams).
+2. AI mills bounded parts (interfaces, schemas, scaffolding, harnesses). Human owns **Code Joinery** (core domain logic, invariants, state transitions, architectural wiring).
+3. Comment **intent only** (why, invariants, trade-offs, seam contracts)—never narrate syntax.
+4. Keep abstractions thin (1–2 seams) so all AI-milled modules and placeholder assets remain drop-in replaceable.
+5. In **Break/Fix Lab** mode, stay strictly read-only on source files and report at most the top 3–5 high-severity findings with minimal repros and fix options.
