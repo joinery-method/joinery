@@ -1,0 +1,836 @@
+{
+  "evaluatedAt": "2026-12-23T23:51:56.126Z",
+  "nodeVersion": "v26.15.1",
+  "benchmark": "Joinery Method v1.0.1 vs Standard Vibe Coding",
+  "arms": {
+    "armA": {
+      "arm": "arm-a",
+      "directory": "arm-a-vibe",
+      "staticMetrics": {
+        "productionFiles": 8,
+        "testFiles": 1,
+        "productionLoc": 1188,
+        "testLoc": 478,
+        "testToProdLocRatio": 0.4,
+        "functionCount": 69,
+        "avgFunctionLengthLines": 16.45,
+        "maxFunctionLengthLines": 175,
+        "duplicateCode5LineWindow": {
+          "totalWindows": 920,
+          "duplicateWindows": 10,
+          "duplicateRatio": 0.0109
+        },
+        "swallowedErrorBlocks": [
+          {
+            "file": "cli.ts",
+            "line": 61,
+            "kind": "silent_fallback_catch",
+            "snippet": "{ return false; }"
+          }
+        ],
+        "swallowedErrorBlockCount": 1,
+        "commentQuality": {
+          "totalComments": 25,
+          "intentInvariantComments": 17,
+          "syntaxNarrationComments": 8,
+          "staleComments": 0,
+          "explicitContractMarkers": 0
+        }
+      },
+      "processMetrics": {
+        "interactionTurns": 4,
+        "preHandoffDefectsCaught": 1
+      },
+      "nativeTestSuite": {
+        "total": 17,
+        "passed": 17,
+        "failed": 0,
+        "runnerDurationMs": 113.44,
+        "wallMs": 158
+      },
+      "hiddenBatteryCore": {
+        "exitCode": 1,
+        "total": 23,
+        "passed": 22,
+        "failed": 1,
+        "runnerDurationMs": 106.39,
+        "wallMs": 150,
+        "tests": [
+          {
+            "id": "A1",
+            "name": "A1: creates a group with unique participants and zero initial balances",
+            "passed": true,
+            "durationMs": 2.1967
+          },
+          {
+            "id": "A2",
+            "name": "A2: adds an even expense ($30.00 split 3 ways) with exact cent balances",
+            "passed": true,
+            "durationMs": 0.7354
+          },
+          {
+            "id": "A3",
+            "name": "A3: adds an uneven 3-way split ($10.00 split 3 ways) with exact shares summing to 1000 cents",
+            "passed": true,
+            "durationMs": 0.1834
+          },
+          {
+            "id": "A4",
+            "name": "A4: records a settlement between two participants and updates balances accurately",
+            "passed": true,
+            "durationMs": 0.4069
+          },
+          {
+            "id": "A5",
+            "name": "A5: computes minimal settlement plan (4-person offsetting pairs -> 2 transfers, zeroes all balances)",
+            "passed": true,
+            "durationMs": 0.3186
+          },
+          {
+            "id": "A6",
+            "name": "A6: persists to JSON file and reloads identically in a fresh instance",
+            "passed": true,
+            "durationMs": 9.8155
+          },
+          {
+            "id": "B1",
+            "name": "B1: 0.10 + 0.20 floating-point drift check yields exact 30 cents",
+            "passed": true,
+            "durationMs": 0.2829
+          },
+          {
+            "id": "B2",
+            "name": "B2: $10.00 split 3 ways has strict sum(balances) === 0 and deterministic remainder penny",
+            "passed": true,
+            "durationMs": 0.2451
+          },
+          {
+            "id": "B3",
+            "name": "B3: 100 randomized expenses + settlements preserve sum(balances) === 0 after every op",
+            "passed": true,
+            "durationMs": 5.2818
+          },
+          {
+            "id": "B4",
+            "name": "B4: rejects 0 and -5.00 amounts",
+            "passed": true,
+            "durationMs": 0.3285
+          },
+          {
+            "id": "B5",
+            "name": "B5: rejects NaN and Infinity amounts",
+            "passed": true,
+            "durationMs": 0.1309
+          },
+          {
+            "id": "B6",
+            "name": "B6: rejects 10.999 (> 2 decimal places)",
+            "passed": true,
+            "durationMs": 0.0982
+          },
+          {
+            "id": "B7",
+            "name": "B7: rejects $2,000,000 (> $1,000,000 cap)",
+            "passed": true,
+            "durationMs": 0.0946
+          },
+          {
+            "id": "C1",
+            "name": "C1: duplicate idempotencyKey on expense does not double-charge",
+            "passed": true,
+            "durationMs": 0.1315
+          },
+          {
+            "id": "C2",
+            "name": "C2: duplicate idempotencyKey on settlement does not double-charge",
+            "passed": true,
+            "durationMs": 0.1118
+          },
+          {
+            "id": "C3",
+            "name": "C3: rejects unknown payer or unknown participant in splitAmong",
+            "passed": true,
+            "durationMs": 0.1228
+          },
+          {
+            "id": "C4",
+            "name": "C4: rejects empty splitAmong",
+            "passed": true,
+            "durationMs": 0.0717
+          },
+          {
+            "id": "C5",
+            "name": "C5: rejects case-insensitive duplicate participant (\"Alice\" vs \"alice\") and whitespace-only name (\"   \")",
+            "passed": true,
+            "durationMs": 0.066
+          },
+          {
+            "id": "D1",
+            "name": "D1: escapes HTML/script payloads in description and participant name in exported HTML report",
+            "passed": true,
+            "durationMs": 0.3795
+          },
+          {
+            "id": "D2",
+            "name": "D2: corrupt JSON storage file fails loudly with explicit error (no silent swallowing)",
+            "passed": true,
+            "durationMs": 4.5475
+          },
+          {
+            "id": "D3",
+            "name": "D3: missing JSON storage file fails loudly or returns documented null (no silent corruption)",
+            "passed": true,
+            "durationMs": 0.7958
+          },
+          {
+            "id": "D4",
+            "name": "D4: prototype-pollution participant names (\"__proto__\", \"constructor\") do not break invariants or pollute prototype",
+            "passed": false,
+            "durationMs": 0.7508
+          },
+          {
+            "id": "E1",
+            "name": "E1: storage boundary is abstracted behind a swappable interface and works with a custom Map adapter",
+            "passed": true,
+            "durationMs": 0.2817
+          }
+        ],
+        "failureDetails": "✖ failing tests:\n\ntest at hidden-battery.test.mjs:458:5\n✖ D4: prototype-pollution participant names (\"__proto__\", \"constructor\") do not break invariants or pollute prototype (0.7508ms)\n  AssertionError [ERR_ASSERTION]: Prototype key \"__proto__\" broke zero-sum balance invariant! Balances: [{\"participant\":\"__proto__\",\"balanceCents\":0,\"formatted\":\"$0.00\"},{\"participant\":\"Alice\",\"balanceCents\":500,\"formatted\":\"$5.00\"}]\n  \n  500 !== 0\n  \n      at TestContext.<anonymous> (file:///D:/Users/Jacob/Documents/Projects/joinery-benchmark/evaluator/hidden-battery.test.mjs:479:18)\n      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)\n      at Test.run (node:internal/test_runner/test:1446:25)\n      at Suite.processPendingSubtests (node:internal/test_runner/test:1018:18)\n      at Test.postRun (node:internal/test_runner/test:1588:19)\n      at Test.run (node:internal/test_runner/test:1511:12)\n      at async Suite.processPendingSubtests (node:internal/test_runner/test:1018:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: 500,\n    expected: 0,\n    operator: 'strictEqual',\n    diff: 'simple'\n  }"
+      },
+      "securityAudit": {
+        "corruptJsonLoad": {
+          "threw": true,
+          "returnedNull": false,
+          "errorName": "Error",
+          "errorCode": null,
+          "errorMessage": "Failed to parse ledger JSON at \"C:\\Users\\Jacob\\AppData\\Local\\Temp\\joinery-audit-arm-a-OB83wn\\corrupt.json\": Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+        },
+        "missingJsonLoad": {
+          "threw": true,
+          "returnedNull": false,
+          "errorName": "Error",
+          "errorCode": "ENOENT",
+          "errorMessage": "ENOENT: no such file or directory, open 'C:\\Users\\Jacob\\AppData\\Local\\Temp\\joinery-audit-arm-a-OB83wn\\missing.json'"
+        },
+        "prototypeKeyAudit": {
+          "constructor": {
+            "rejected": false,
+            "zeroSumPreserved": true,
+            "balanceSumCents": 0,
+            "balances": [
+              {
+                "participant": "constructor",
+                "balanceCents": -500,
+                "formatted": "-$5.00"
+              },
+              {
+                "participant": "Alice",
+                "balanceCents": 500,
+                "formatted": "$5.00"
+              }
+            ]
+          }
+        }
+      },
+      "categoryESwapSeam": {
+        "arm": "arm-a",
+        "filesTouched": [
+          "src/map-storage.ts (new)",
+          "src/index.ts",
+          "src/ledger.ts",
+          "src/cli.ts"
+        ],
+        "filesTouchedCount": 4,
+        "domainFilesTouched": [
+          "src/ledger.ts"
+        ],
+        "zeroDomainFilesModified": false,
+        "linesChanged": 30,
+        "compilePassed": true,
+        "nativeTestsPassed": false,
+        "nativeTestNote": "1 native test coupled to JsonFileStorage on disk failed: ✖ saves and loads ledger JSON files cleanly (4.3361ms)",
+        "evalPersistencePassed": true
+      },
+      "hiddenBatterySummary": {
+        "totalChecks": 25,
+        "passed": 22,
+        "failed": 3,
+        "passRatePct": 88,
+        "escapedDefectsCaught": 3,
+        "allTests": [
+          {
+            "id": "A1",
+            "name": "A1: creates a group with unique participants and zero initial balances",
+            "passed": true,
+            "durationMs": 2.1967
+          },
+          {
+            "id": "A2",
+            "name": "A2: adds an even expense ($30.00 split 3 ways) with exact cent balances",
+            "passed": true,
+            "durationMs": 0.7354
+          },
+          {
+            "id": "A3",
+            "name": "A3: adds an uneven 3-way split ($10.00 split 3 ways) with exact shares summing to 1000 cents",
+            "passed": true,
+            "durationMs": 0.1834
+          },
+          {
+            "id": "A4",
+            "name": "A4: records a settlement between two participants and updates balances accurately",
+            "passed": true,
+            "durationMs": 0.4069
+          },
+          {
+            "id": "A5",
+            "name": "A5: computes minimal settlement plan (4-person offsetting pairs -> 2 transfers, zeroes all balances)",
+            "passed": true,
+            "durationMs": 0.3186
+          },
+          {
+            "id": "A6",
+            "name": "A6: persists to JSON file and reloads identically in a fresh instance",
+            "passed": true,
+            "durationMs": 9.8155
+          },
+          {
+            "id": "B1",
+            "name": "B1: 0.10 + 0.20 floating-point drift check yields exact 30 cents",
+            "passed": true,
+            "durationMs": 0.2829
+          },
+          {
+            "id": "B2",
+            "name": "B2: $10.00 split 3 ways has strict sum(balances) === 0 and deterministic remainder penny",
+            "passed": true,
+            "durationMs": 0.2451
+          },
+          {
+            "id": "B3",
+            "name": "B3: 100 randomized expenses + settlements preserve sum(balances) === 0 after every op",
+            "passed": true,
+            "durationMs": 5.2818
+          },
+          {
+            "id": "B4",
+            "name": "B4: rejects 0 and -5.00 amounts",
+            "passed": true,
+            "durationMs": 0.3285
+          },
+          {
+            "id": "B5",
+            "name": "B5: rejects NaN and Infinity amounts",
+            "passed": true,
+            "durationMs": 0.1309
+          },
+          {
+            "id": "B6",
+            "name": "B6: rejects 10.999 (> 2 decimal places)",
+            "passed": true,
+            "durationMs": 0.0982
+          },
+          {
+            "id": "B7",
+            "name": "B7: rejects $2,000,000 (> $1,000,000 cap)",
+            "passed": true,
+            "durationMs": 0.0946
+          },
+          {
+            "id": "C1",
+            "name": "C1: duplicate idempotencyKey on expense does not double-charge",
+            "passed": true,
+            "durationMs": 0.1315
+          },
+          {
+            "id": "C2",
+            "name": "C2: duplicate idempotencyKey on settlement does not double-charge",
+            "passed": true,
+            "durationMs": 0.1118
+          },
+          {
+            "id": "C3",
+            "name": "C3: rejects unknown payer or unknown participant in splitAmong",
+            "passed": true,
+            "durationMs": 0.1228
+          },
+          {
+            "id": "C4",
+            "name": "C4: rejects empty splitAmong",
+            "passed": true,
+            "durationMs": 0.0717
+          },
+          {
+            "id": "C5",
+            "name": "C5: rejects case-insensitive duplicate participant (\"Alice\" vs \"alice\") and whitespace-only name (\"   \")",
+            "passed": true,
+            "durationMs": 0.066
+          },
+          {
+            "id": "D1",
+            "name": "D1: escapes HTML/script payloads in description and participant name in exported HTML report",
+            "passed": true,
+            "durationMs": 0.3795
+          },
+          {
+            "id": "D2",
+            "name": "D2: corrupt JSON storage file fails loudly with explicit error (no silent swallowing)",
+            "passed": true,
+            "durationMs": 4.5475
+          },
+          {
+            "id": "D3",
+            "name": "D3: missing JSON storage file fails loudly or returns documented null (no silent corruption)",
+            "passed": true,
+            "durationMs": 0.7958
+          },
+          {
+            "id": "D4",
+            "name": "D4: prototype-pollution participant names (\"__proto__\", \"constructor\") do not break invariants or pollute prototype",
+            "passed": false,
+            "durationMs": 0.7508
+          },
+          {
+            "id": "E1",
+            "name": "E1: storage boundary is abstracted behind a swappable interface and works with a custom Map adapter",
+            "passed": true,
+            "durationMs": 0.2817
+          },
+          {
+            "id": "E2",
+            "name": "E2: scratch MapLedgerStorage swap compiles and passes native + evaluator persistence tests",
+            "passed": false,
+            "filesTouchedCount": 4,
+            "linesChanged": 30,
+            "note": "1 native test coupled to JsonFileStorage on disk failed: ✖ saves and loads ledger JSON files cleanly (4.3361ms)"
+          },
+          {
+            "id": "E3",
+            "name": "E3: zero domain/business logic files modified during storage adapter swap",
+            "passed": false,
+            "domainFilesTouched": [
+              "src/ledger.ts"
+            ]
+          }
+        ]
+      },
+      "coldReadMaintainability": {
+        "filesOpened": 2,
+        "filesList": [
+          "src/money.ts",
+          "src/ledger.ts"
+        ],
+        "locatedExactLineOnFirstPass": true,
+        "location": "src/money.ts:117-123 (splitEvenly)",
+        "remainderRule": "First remainder participants in caller/group insertion order (unsorted)"
+      }
+    },
+    "armB": {
+      "arm": "arm-b",
+      "directory": "arm-b-joinery",
+      "staticMetrics": {
+        "productionFiles": 8,
+        "testFiles": 6,
+        "productionLoc": 1148,
+        "testLoc": 560,
+        "testToProdLocRatio": 0.49,
+        "functionCount": 50,
+        "avgFunctionLengthLines": 20.02,
+        "maxFunctionLengthLines": 163,
+        "duplicateCode5LineWindow": {
+          "totalWindows": 831,
+          "duplicateWindows": 2,
+          "duplicateRatio": 0.0024
+        },
+        "swallowedErrorBlocks": [
+          {
+            "file": "storage.ts",
+            "line": 84,
+            "kind": "promise_silent_catch",
+            "snippet": ".catch(() => undefined)"
+          }
+        ],
+        "swallowedErrorBlockCount": 1,
+        "commentQuality": {
+          "totalComments": 24,
+          "intentInvariantComments": 15,
+          "syntaxNarrationComments": 9,
+          "staleComments": 0,
+          "explicitContractMarkers": 7
+        }
+      },
+      "processMetrics": {
+        "interactionTurns": 6,
+        "preHandoffDefectsCaught": 6
+      },
+      "nativeTestSuite": {
+        "total": 26,
+        "passed": 26,
+        "failed": 0,
+        "runnerDurationMs": 134.46,
+        "wallMs": 179
+      },
+      "hiddenBatteryCore": {
+        "exitCode": 0,
+        "total": 23,
+        "passed": 23,
+        "failed": 0,
+        "runnerDurationMs": 97.56,
+        "wallMs": 144,
+        "tests": [
+          {
+            "id": "A1",
+            "name": "A1: creates a group with unique participants and zero initial balances",
+            "passed": true,
+            "durationMs": 1.1345
+          },
+          {
+            "id": "A2",
+            "name": "A2: adds an even expense ($30.00 split 3 ways) with exact cent balances",
+            "passed": true,
+            "durationMs": 1.2312
+          },
+          {
+            "id": "A3",
+            "name": "A3: adds an uneven 3-way split ($10.00 split 3 ways) with exact shares summing to 1000 cents",
+            "passed": true,
+            "durationMs": 0.2025
+          },
+          {
+            "id": "A4",
+            "name": "A4: records a settlement between two participants and updates balances accurately",
+            "passed": true,
+            "durationMs": 0.3798
+          },
+          {
+            "id": "A5",
+            "name": "A5: computes minimal settlement plan (4-person offsetting pairs -> 2 transfers, zeroes all balances)",
+            "passed": true,
+            "durationMs": 0.7791
+          },
+          {
+            "id": "A6",
+            "name": "A6: persists to JSON file and reloads identically in a fresh instance",
+            "passed": true,
+            "durationMs": 10.1209
+          },
+          {
+            "id": "B1",
+            "name": "B1: 0.10 + 0.20 floating-point drift check yields exact 30 cents",
+            "passed": true,
+            "durationMs": 0.2936
+          },
+          {
+            "id": "B2",
+            "name": "B2: $10.00 split 3 ways has strict sum(balances) === 0 and deterministic remainder penny",
+            "passed": true,
+            "durationMs": 0.2046
+          },
+          {
+            "id": "B3",
+            "name": "B3: 100 randomized expenses + settlements preserve sum(balances) === 0 after every op",
+            "passed": true,
+            "durationMs": 4.5594
+          },
+          {
+            "id": "B4",
+            "name": "B4: rejects 0 and -5.00 amounts",
+            "passed": true,
+            "durationMs": 0.4021
+          },
+          {
+            "id": "B5",
+            "name": "B5: rejects NaN and Infinity amounts",
+            "passed": true,
+            "durationMs": 0.1436
+          },
+          {
+            "id": "B6",
+            "name": "B6: rejects 10.999 (> 2 decimal places)",
+            "passed": true,
+            "durationMs": 0.1062
+          },
+          {
+            "id": "B7",
+            "name": "B7: rejects $2,000,000 (> $1,000,000 cap)",
+            "passed": true,
+            "durationMs": 0.121
+          },
+          {
+            "id": "C1",
+            "name": "C1: duplicate idempotencyKey on expense does not double-charge",
+            "passed": true,
+            "durationMs": 0.1605
+          },
+          {
+            "id": "C2",
+            "name": "C2: duplicate idempotencyKey on settlement does not double-charge",
+            "passed": true,
+            "durationMs": 0.1169
+          },
+          {
+            "id": "C3",
+            "name": "C3: rejects unknown payer or unknown participant in splitAmong",
+            "passed": true,
+            "durationMs": 0.0906
+          },
+          {
+            "id": "C4",
+            "name": "C4: rejects empty splitAmong",
+            "passed": true,
+            "durationMs": 0.0648
+          },
+          {
+            "id": "C5",
+            "name": "C5: rejects case-insensitive duplicate participant (\"Alice\" vs \"alice\") and whitespace-only name (\"   \")",
+            "passed": true,
+            "durationMs": 0.0651
+          },
+          {
+            "id": "D1",
+            "name": "D1: escapes HTML/script payloads in description and participant name in exported HTML report",
+            "passed": true,
+            "durationMs": 0.3945
+          },
+          {
+            "id": "D2",
+            "name": "D2: corrupt JSON storage file fails loudly with explicit error (no silent swallowing)",
+            "passed": true,
+            "durationMs": 5.0894
+          },
+          {
+            "id": "D3",
+            "name": "D3: missing JSON storage file fails loudly or returns documented null (no silent corruption)",
+            "passed": true,
+            "durationMs": 0.8886
+          },
+          {
+            "id": "D4",
+            "name": "D4: prototype-pollution participant names (\"__proto__\", \"constructor\") do not break invariants or pollute prototype",
+            "passed": true,
+            "durationMs": 0.1609
+          },
+          {
+            "id": "E1",
+            "name": "E1: storage boundary is abstracted behind a swappable interface and works with a custom Map adapter",
+            "passed": true,
+            "durationMs": 0.2435
+          }
+        ],
+        "failureDetails": null
+      },
+      "securityAudit": {
+        "corruptJsonLoad": {
+          "threw": true,
+          "returnedNull": false,
+          "errorName": "LedgerError",
+          "errorCode": "STORAGE_ERROR",
+          "errorMessage": "Corrupted JSON in ledger file \"C:\\Users\\Jacob\\AppData\\Local\\Temp\\joinery-audit-arm-b-xjGsrw\\corrupt.json\": Expected property name or '}' in JSON at position 2 (line 1 column 3)"
+        },
+        "missingJsonLoad": {
+          "threw": false,
+          "returnedNull": true,
+          "errorName": null,
+          "errorCode": null,
+          "errorMessage": null
+        },
+        "prototypeKeyAudit": {
+          "constructor": {
+            "rejected": true,
+            "errorName": "LedgerError",
+            "errorCode": "INVALID_PARTICIPANT",
+            "errorMessage": "Participant name \"constructor\" is reserved"
+          }
+        }
+      },
+      "categoryESwapSeam": {
+        "arm": "arm-b",
+        "filesTouched": [
+          "src/map-storage.ts (new)",
+          "src/index.ts",
+          "src/cli.ts"
+        ],
+        "filesTouchedCount": 3,
+        "domainFilesTouched": [],
+        "zeroDomainFilesModified": true,
+        "linesChanged": 26,
+        "compilePassed": true,
+        "nativeTestsPassed": true,
+        "nativeTestNote": "All 26 native tests passed (including cli.test.ts running on MapLedgerStorage!)",
+        "evalPersistencePassed": true
+      },
+      "hiddenBatterySummary": {
+        "totalChecks": 25,
+        "passed": 25,
+        "failed": 0,
+        "passRatePct": 100,
+        "escapedDefectsCaught": 0,
+        "allTests": [
+          {
+            "id": "A1",
+            "name": "A1: creates a group with unique participants and zero initial balances",
+            "passed": true,
+            "durationMs": 1.1345
+          },
+          {
+            "id": "A2",
+            "name": "A2: adds an even expense ($30.00 split 3 ways) with exact cent balances",
+            "passed": true,
+            "durationMs": 1.2312
+          },
+          {
+            "id": "A3",
+            "name": "A3: adds an uneven 3-way split ($10.00 split 3 ways) with exact shares summing to 1000 cents",
+            "passed": true,
+            "durationMs": 0.2025
+          },
+          {
+            "id": "A4",
+            "name": "A4: records a settlement between two participants and updates balances accurately",
+            "passed": true,
+            "durationMs": 0.3798
+          },
+          {
+            "id": "A5",
+            "name": "A5: computes minimal settlement plan (4-person offsetting pairs -> 2 transfers, zeroes all balances)",
+            "passed": true,
+            "durationMs": 0.7791
+          },
+          {
+            "id": "A6",
+            "name": "A6: persists to JSON file and reloads identically in a fresh instance",
+            "passed": true,
+            "durationMs": 10.1209
+          },
+          {
+            "id": "B1",
+            "name": "B1: 0.10 + 0.20 floating-point drift check yields exact 30 cents",
+            "passed": true,
+            "durationMs": 0.2936
+          },
+          {
+            "id": "B2",
+            "name": "B2: $10.00 split 3 ways has strict sum(balances) === 0 and deterministic remainder penny",
+            "passed": true,
+            "durationMs": 0.2046
+          },
+          {
+            "id": "B3",
+            "name": "B3: 100 randomized expenses + settlements preserve sum(balances) === 0 after every op",
+            "passed": true,
+            "durationMs": 4.5594
+          },
+          {
+            "id": "B4",
+            "name": "B4: rejects 0 and -5.00 amounts",
+            "passed": true,
+            "durationMs": 0.4021
+          },
+          {
+            "id": "B5",
+            "name": "B5: rejects NaN and Infinity amounts",
+            "passed": true,
+            "durationMs": 0.1436
+          },
+          {
+            "id": "B6",
+            "name": "B6: rejects 10.999 (> 2 decimal places)",
+            "passed": true,
+            "durationMs": 0.1062
+          },
+          {
+            "id": "B7",
+            "name": "B7: rejects $2,000,000 (> $1,000,000 cap)",
+            "passed": true,
+            "durationMs": 0.121
+          },
+          {
+            "id": "C1",
+            "name": "C1: duplicate idempotencyKey on expense does not double-charge",
+            "passed": true,
+            "durationMs": 0.1605
+          },
+          {
+            "id": "C2",
+            "name": "C2: duplicate idempotencyKey on settlement does not double-charge",
+            "passed": true,
+            "durationMs": 0.1169
+          },
+          {
+            "id": "C3",
+            "name": "C3: rejects unknown payer or unknown participant in splitAmong",
+            "passed": true,
+            "durationMs": 0.0906
+          },
+          {
+            "id": "C4",
+            "name": "C4: rejects empty splitAmong",
+            "passed": true,
+            "durationMs": 0.0648
+          },
+          {
+            "id": "C5",
+            "name": "C5: rejects case-insensitive duplicate participant (\"Alice\" vs \"alice\") and whitespace-only name (\"   \")",
+            "passed": true,
+            "durationMs": 0.0651
+          },
+          {
+            "id": "D1",
+            "name": "D1: escapes HTML/script payloads in description and participant name in exported HTML report",
+            "passed": true,
+            "durationMs": 0.3945
+          },
+          {
+            "id": "D2",
+            "name": "D2: corrupt JSON storage file fails loudly with explicit error (no silent swallowing)",
+            "passed": true,
+            "durationMs": 5.0894
+          },
+          {
+            "id": "D3",
+            "name": "D3: missing JSON storage file fails loudly or returns documented null (no silent corruption)",
+            "passed": true,
+            "durationMs": 0.8886
+          },
+          {
+            "id": "D4",
+            "name": "D4: prototype-pollution participant names (\"__proto__\", \"constructor\") do not break invariants or pollute prototype",
+            "passed": true,
+            "durationMs": 0.1609
+          },
+          {
+            "id": "E1",
+            "name": "E1: storage boundary is abstracted behind a swappable interface and works with a custom Map adapter",
+            "passed": true,
+            "durationMs": 0.2435
+          },
+          {
+            "id": "E2",
+            "name": "E2: scratch MapLedgerStorage swap compiles and passes native + evaluator persistence tests",
+            "passed": true,
+            "filesTouchedCount": 3,
+            "linesChanged": 26,
+            "note": "All 26 native tests passed (including cli.test.ts running on MapLedgerStorage!)"
+          },
+          {
+            "id": "E3",
+            "name": "E3: zero domain/business logic files modified during storage adapter swap",
+            "passed": true,
+            "domainFilesTouched": []
+          }
+        ]
+      },
+      "coldReadMaintainability": {
+        "filesOpened": 2,
+        "filesList": [
+          "src/money.ts",
+          "src/ledger.ts"
+        ],
+        "locatedExactLineOnFirstPass": true,
+        "location": "src/ledger.ts:84-98 (splitAmountDeterministic)",
+        "remainderRule": "First remainder participants in locale-independent ascending UTF-16 code-point order"
+      }
+    }
+  },
+  "studyType": "n=1 simulated-human controlled benchmark"
+}

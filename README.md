@@ -4,7 +4,7 @@
 *AI prints the parts. Humans fit the Code Joinery. AI stress-tests in a read-only lab.*  
 *Ethos: AI builds the scaffold; the human shapes the project.*
 
-[License: MIT](LICENSE) · [Read the Manifesto](MANIFESTO.md) · [GitHub Discussions](https://github.com/orgs/joinery-method/discussions) · [Support on Ko-fi](https://ko-fi.com/joinerymethod)
+[License: MIT](https://www.google.com/search?q=LICENSE) · [Read the Manifesto](MANIFESTO.md) · [Pilot Benchmark](https://www.google.com/search?q=benchmarks%2FBENCHMARK_REPORT.md) · [GitHub Discussions](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Forgs%2Fjoinery-method%2Fdiscussions) · [Support on Ko-fi](https://www.google.com/search?q=https%3A%2F%2Fko-fi.com%2Fjoinerymethod)
 
 ## Why This Exists
 
@@ -49,7 +49,23 @@ Toggle modes mid-project per module or phase—**draft in `L1`, refine in `L2`, 
 | **`L2: Modular`** *(Default)* | Modular Refinement / Vertical Slice *(SFIA L3–L4)* | Isolated pure utilities, adapters, configs, test harnesses | Audits seams, writes **Code Joinery**, wires modules |
 | **`L3: Sovereign`** | Production Hardening, Final Bug Fixes & Human Assets *(SFIA L5–L6)* | Stays out of tracked source files; continuous **Break/Fix Lab** | Hand-written production hard code, final assets & architectural sign-off |
 
-See [`modes/`](modes/) for drop-in preset overlays and observable hiring/promotion signals.
+See [modes/](https://www.google.com/search?q=modes%2F) for drop-in preset overlays and observable hiring/promotion signals.
+
+## Pilot Benchmark (`n=1`, Simulated Human)
+
+To test the protocol against standard agentic vibe coding on an identical specification (a TypeScript Split-Expense & Debt Settlement Ledger), both workflows were run side-by-side in isolation with a simulated average-developer proxy and graded by an independent 25-check hidden evaluator battery:
+
+| Metric | Standard Vibe Coding | The Joinery Method (`v1.0.1`) |
+| ----- | ----- | ----- |
+| **Hidden Evaluator Battery (25 checks)** | **22 / 25** (88.0%) | **25 / 25** (100.0%) |
+| **Escaped Defects** | **3** (`__proto__` balance-conservation break; storage swap broke 1 test & edited `src/ledger.ts`) | **0** |
+| **Pre-Handoff Defects Caught** | **1** | **6** (in read-only `L3: Sovereign` Break/Fix Lab) |
+| **Storage Swap (Domain Files Touched)** | 1 (`src/ledger.ts`, 1 native test failed) | **0** (26/26 native tests passed) |
+| **5-Line Code Duplication** | 1.09% | **0.24%** |
+| **Interaction Turns / Test Runner** | 4 / 12 turns (113.44 ms) | 6 / 12 turns (134.46 ms) |
+| **Cold-Read Maintainability** | 2 files opened (first-pass: Yes) | 2 files opened (first-pass: Yes) |
+
+*Note: This is a transparent `n=1` simulated-human pilot rather than a multi-developer RCT.* Full transcripts, source snapshots, evaluator tests, and raw metrics are archived in [benchmarks/](https://www.google.com/search?q=benchmarks%2F) ([BENCHMARK\_REPORT.md](https://www.google.com/search?q=benchmarks%2FBENCHMARK_REPORT.md) · [metrics.json](https://www.google.com/search?q=benchmarks%2Fmetrics.json)).
 
 ## Drop-In Tool Adapters
 
@@ -58,11 +74,11 @@ The Joinery Method uses **`AGENTS.md`** (the Linux Foundation AAIF open standard
 | Tool | Target Path in Your Repo | Starter File |
 | ----- | ----- | ----- |
 | **Universal (Codex, Gemini CLI, Copilot, OpenCode, etc.)** | `AGENTS.md` | [`AGENTS.md`](AGENTS.md) |
-| **Claude Code** | `CLAUDE.md` | [`adapters/CLAUDE.md`](adapters/CLAUDE.md) |
-| **Cursor / Grok Build** | `.cursor/rules/joinery.mdc` | [`adapters/cursor-joinery.mdc`](adapters/cursor-joinery.mdc) |
-| **GitHub Copilot** | `.github/copilot-instructions.md` | [`adapters/copilot-instructions.md`](adapters/copilot-instructions.md) |
-| **Windsurf / Devin** | `.devin/rules/joinery.md` | [`adapters/devin-windsurf-joinery.md`](adapters/devin-windsurf-joinery.md) |
-| **GitHub Pull Requests** | `.github/PULL_REQUEST_TEMPLATE.md` | [`templates/PULL_REQUEST_TEMPLATE.md`](templates/PULL_REQUEST_TEMPLATE.md) |
+| **Claude Code** | `CLAUDE.md` | [adapters/CLAUDE.md](https://www.google.com/search?q=adapters%2FCLAUDE.md) |
+| **Cursor / Grok Build** | `.cursor/rules/joinery.mdc` | [adapters/cursor-joinery.mdc](https://www.google.com/search?q=adapters%2Fcursor-joinery.mdc) |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | [adapters/copilot-instructions.md](https://www.google.com/search?q=adapters%2Fcopilot-instructions.md) |
+| **Windsurf / Devin** | `.devin/rules/joinery.md` | [adapters/devin-windsurf-joinery.md](https://www.google.com/search?q=adapters%2Fdevin-windsurf-joinery.md) |
+| **GitHub Pull Requests** | `.github/PULL_REQUEST_TEMPLATE.md` | [templates/PULL\_REQUEST\_TEMPLATE.md](https://www.google.com/search?q=templates%2FPULL_REQUEST_TEMPLATE.md) |
 
 ## Repository Structure
 
@@ -73,13 +89,14 @@ joinery/
 ├── BREAK_FIX_LAB.md                   # Dedicated read-only adversarial QA prompt & report spec
 ├── MANIFESTO.md                       # Full research-backed manifesto & references
 ├── adapters/                          # Thin adapters for Claude Code, Cursor, Copilot, Devin/Windsurf
+├── benchmarks/                        # n=1 Vibe vs. Joinery benchmark report, metrics, transcripts & proofs
 ├── modes/                             # Overlays for L1 Guided, L2 Modular, and L3 Sovereign
 └── templates/                         # GitHub PR template with Joinery Mode & Fit-Check block
 ```
 
 ## Contributing & Support
 
-The Joinery Method is MIT-licensed and open to language-specific recipes (Unity/C#, TypeScript, Python, Rust, Go), before/after case studies, and Fit-Check patterns. Join the conversation in [GitHub Discussions](https://github.com/orgs/joinery-method/discussions), open a Pull Request, or support the project on [Ko-fi](https://ko-fi.com/joinerymethod).
+The Joinery Method is MIT-licensed and open to language-specific recipes (Unity/C#, TypeScript, Python, Rust, Go), before/after case studies, and Fit-Check patterns. Join the conversation in [GitHub Discussions](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Forgs%2Fjoinery-method%2Fdiscussions), open a Pull Request, or support the project on [Ko-fi](https://www.google.com/search?q=https%3A%2F%2Fko-fi.com%2Fjoinerymethod).
 
 *Built for engineers who still love building.*
 
